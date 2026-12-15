@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Balance and peak hours",
+    "description": "Shows your DeepSeek balance, today's estimated API spend, and the current peak or off-peak period in the Windows title bar of DSH Desktop. Click the capsule for wallet, usage, and next-switch details, or to refresh. Today's spend is estimated from official account-wide usage at published rates; final platform billing applies. Account sign-in is required for account-wide usage; balance falls back to the API key when signed out. Credentials stay on the Host and are never sent to the page."
+  }
+}

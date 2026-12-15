@@ -1,0 +1,64 @@
+{
+  "name": "dsh-plugin-balance-titlebar",
+  "version": "0.1.0",
+  "description": "在 DSH 桌面端 Windows 标题栏显示 DeepSeek 现余额、今日消耗估算与当前峰谷期；点击查看明细。",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "deepseek",
+    "balance",
+    "usage",
+    "peak-hours"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "author": "online0618",
+  "license": "MIT",
+  "homepage": "https://github.com/online0618/dsh-plugin-balance-titlebar#readme",
+  "bugs": {
+    "url": "https://github.com/online0618/dsh-plugin-balance-titlebar/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/online0618/dsh-plugin-balance-titlebar.git"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "locale",
+    "assets",
+    "cordis.patch.yml",
+    "icon.svg",
+    "screenshots.json",
+    "README.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "docs"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check:release": "node scripts/check-release.mjs",
+    "prepublishOnly": "npm test && npm run check:release"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  }
+}

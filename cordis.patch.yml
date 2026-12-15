@@ -1,0 +1,7 @@
+- insert:
+    - id: dsh-plugin-balance-titlebar
+      name: dsh-plugin-balance-titlebar
+      # 可选：覆盖法定节假日清单（北京时间日期）。不写时使用包内 2026 年默认表。
+      # config:
+      #   holidays:
+      #     - '2026-01-01'
