@@ -11,7 +11,7 @@ Adds `dsh-plugin-balance-titlebar`: a Windows DSH Desktop title-bar capsule show
 - [x] `category` is `usage`, matching the plugin's balance and token-usage functionality.
 - [x] Description states what the plugin does and ends with a period.
 - [x] `icon` is a GitHub-hosted raster PNG; screenshots are declared in this repository's `screenshots.json` and sensitive values are redacted.
-- [ ] Published to npm (optional; currently distributed from the GitHub Release because npm login was not available).
+- [x] Published to npm as `dsh-plugin-balance-titlebar@0.1.0`: https://www.npmjs.com/package/dsh-plugin-balance-titlebar
 - [x] `repository` in `package.json` points at this repository.
 - [x] v0.1.0 is tagged and published as a GitHub Release with the prebuilt tarball and SHA-256 checksum; GitHub Actions CI is passing.
 
