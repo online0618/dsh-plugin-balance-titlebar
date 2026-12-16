@@ -4,15 +4,16 @@ Adds `dsh-plugin-balance-titlebar`: a Windows DSH Desktop title-bar capsule show
 
 ## Submission checklist
 
-- [ ] Added one file at `data/plugins/online0618__dsh-plugin-balance-titlebar.yml`; did not edit generated READMEs or other entries.
-- [ ] Repository is public with real working code and is at least 1 day old.
-- [ ] Repository has the `dsh-plugin` topic.
+- [x] Added one file at `data/plugins/online0618__dsh-plugin-balance-titlebar.yml`; did not edit generated READMEs or other entries.
+- [x] Repository is public with real working code and is at least 1 day old.
+- [x] Repository has the `dsh-plugin` topic.
 - [x] `package.json` declares `dsh.bundle` and `dsh.client`.
 - [x] `category` is `usage`, matching the plugin's balance and token-usage functionality.
 - [x] Description states what the plugin does and ends with a period.
 - [x] `icon` is a GitHub-hosted raster PNG; screenshots are declared in this repository's `screenshots.json` and sensitive values are redacted.
-- [x] Published to npm (mark after publish; currently a local-only release candidate).
-- [x] `repository` in `package.json` points at this repository (mark after the repository exists at the listed URL).
+- [ ] Published to npm (optional; currently distributed from the GitHub Release because npm login was not available).
+- [x] `repository` in `package.json` points at this repository.
+- [x] v0.1.0 is tagged and published as a GitHub Release with the prebuilt tarball and SHA-256 checksum; GitHub Actions CI is passing.
 
 ## Notes
 
