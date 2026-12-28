@@ -15,6 +15,7 @@
 - 离线测试 24/24 通过；`npm run check:release` 通过；`node --check` 通过。
 - 在 DSH Desktop `0.4.0-rc.1` 的 `desktop` profile 中重新启用，确认插件行 `fiberPhase: active`、`shell.overlay` 的 `deepseek-balance-titlebar` 胶囊已激活，并且实际窗口标题栏正常显示。
 - 复核 0.4.0-rc.1 中 `deepseekAccount.getBalance/getPlatformSession`、`webServer.register`、`shell.overlay` 与 `data-windows-titlebar` 标记仍可用；未带会话请求插件路由返回 401。
+- 已发布到 GitHub `v0.2.0` 与 npm `0.2.0`；npm 上的 `0.1.0` 保留给 DSH Desktop `0.3.x`。
 
 ## [0.1.0] - 2026-12-15
 

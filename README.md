@@ -37,9 +37,15 @@ git clone https://github.com/online0618/dsh-plugin-balance-titlebar.git
 - `git pull` 后若胶囊未出现或仍是旧版，在插件页把「余额与峰谷期」停用再启用，让插件重新装载；不需要手改 profile 的 `cordis.patch.yml`。
 - 首版 `0.1.0` 只兼容 DSH Desktop `0.3.x`，在 `0.4.x` 上会被引擎检查拒绝；本版本 `0.2.0` 将 `engines.dsh` 明确声明为 `^0.4.0-rc.1`。
 
-### npm
+### npm 安装（0.2.0）
 
-npm 上目前仍是只支持 `0.3.x` 的 `0.1.0`；使用 DSH Desktop `0.4.x` 时请先安装上面的 GitHub Release 版本。
+在 DSH 的插件页安装对应条目，或按 DSH 的 CLI 方式安装：
+
+```sh
+dsh plugin add dsh-plugin-balance-titlebar
+```
+
+`0.2.0` 兼容 DSH Desktop `0.4.x`（`^0.4.0-rc.1`）；npm 上的 `0.1.0` 仅支持 `0.3.x`，请确认安装到的是 `0.2.0`。
 
 ## 使用
 

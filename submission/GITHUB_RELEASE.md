@@ -6,7 +6,7 @@ Compatibility update for DSH Desktop 0.4.0-rc.1.
 
 - `engines.dsh` raised from `^0.3.0-rc.2` to `^0.4.0-rc.1`, so the bundle can be enabled again on DSH Desktop 0.4.x.
 - The client metadata version sent to `deepseekAccount.getBalance` is now `0.4.0-rc.1`.
-- README now documents GitHub Release installation for 0.4.x. The npm `0.1.0` publication remains the older 0.3.x-only package.
+- README documents both GitHub Release and npm installation for 0.4.x. npm `0.2.0` matches this release; `0.1.0` remains the older 0.3.x-only package.
 
 ## Compatibility
 

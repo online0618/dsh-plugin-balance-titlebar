@@ -1,7 +1,7 @@
 # 发布清单
 
 目标仓库：`https://github.com/online0618/dsh-plugin-balance-titlebar`。
-npm 包名：`dsh-plugin-balance-titlebar`（npm 已发布 `0.1.0`；GitHub `0.2.0` 暂未同步到 npm）。
+npm 包名：`dsh-plugin-balance-titlebar`（npm 已发布 `0.1.0`、`0.2.0`；最新 `0.2.0` 对应 DSH Desktop `0.4.x`）。
 
 > 发布前确认 `git status` 干净、`npm test` 与 `npm run check:release` 通过；操作者账号需拥有仓库与 npm 包的发布权限。
 
@@ -25,13 +25,13 @@ npm 包名：`dsh-plugin-balance-titlebar`（npm 已发布 `0.1.0`；GitHub `0.2
    ```
 
 4. 在 GitHub 创建 Release `v0.2.0`，说明取自 `submission/GITHUB_RELEASE.md`，附上 `dsh-plugin-balance-titlebar-0.2.0.tgz` 与 `SHA256SUMS.txt`。
-5. 本次只发 GitHub；`0.4.x` 用户通过 GitHub Release 获取，npm 仍是 `0.1.0`。
+5. GitHub Release 与 npm `0.2.0` 同步发布；`0.4.x` 用户可从 GitHub Release 或 npm 获取。
 
-## B. npm 同步（可选，需单独确认）
+## B. npm 发布（0.2.0 已完成，2026-12-28）
 
-1. 确认 `npm whoami` 为 `online0618`。
-2. 执行 `npm publish`（`prepublishOnly` 会自动再跑 `npm test && npm run check:release`；没有依赖、安装脚本或构建脚本）。
-3. 发布成功后把 README 的 npm 说明和 `submission/PR_BODY.md` 中的版本改为 `0.2.0`，再检查 npm registry 的 `dist-tags.latest` 与 tarball 可下载。
+1. 确认 `npm whoami --registry=https://registry.npmjs.org` 为 `online0618`。
+2. 在本仓库根目录执行 `npm publish --registry=https://registry.npmjs.org --prefer-online`（`prepublishOnly` 会自动再跑 `npm test && npm run check:release`；没有依赖、安装脚本或构建脚本）。
+3. 发布后检查 `npm view dsh-plugin-balance-titlebar@0.2.0 version engines dist.tarball --registry=https://registry.npmjs.org --prefer-online` 与 `dist-tags.latest`；README、`submission/PR_BODY.md` 与 Release 说明同步为已发布状态。
 
 ## C. 社区目录（awesome-dsh-plugin / 市场）
 
