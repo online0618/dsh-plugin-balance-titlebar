@@ -1,15 +1,41 @@
 # 验证记录
 
-验证日期：2026-12-15。以下为脱敏摘要，不含账户余额、消耗金额或凭据。
+以下为脱敏摘要，不含账户余额、消耗金额或凭据。
 
-## 环境
+## 2026-12-28 兼容性复验（DSH Desktop 0.4.0-rc.1）
+
+### 环境
+
+- DSH Desktop `0.4.0-rc.1`
+- Windows `desktop` profile，深色主题
+- Windows 11，Electron DSH 窗口
+- Node.js `24.14.0`（仅用于测试与打包）
+
+### 自动检查
+
+- `npm test`：**24/24 通过**。
+- `npm run check:release`：通过（manifest、导出、locale、图标、PNG 截图、隐私扫描；`dsh-plugin-balance-titlebar@0.2.0 · DSH ^0.4.0-rc.1`）。
+- `node --check lib/index.js lib/client.js lib/domain.js`：通过。
+
+### 0.4.0-rc.1 实机检查
+
+- 更新前 `plugin_manager.list_bundles` 报 `incompatible-version`（`engines.dsh: ^0.3.0-rc.2`）；改为 `^0.4.0-rc.1` 后通过插件管理器重新启用，`plugin_manager.list_plugins` 出现 `include:dsh-plugin-balance-titlebar` 且 `fiberPhase: active`。
+- `cordis_inspect` 的 `shell.overlay` occupant 列表出现 `id: deepseek-balance-titlebar, order: 40, active: true`。
+- 实际 DSH Desktop 窗口的 Windows 标题栏右上角显示余额、今日消耗估算与峰期胶囊（实机画面仅本机查看，未提交未脱敏截图）。
+- 不带 DSH 会话直接请求插件路由返回 `401`，响应带 `Cache-Control: no-store` 且无 CORS 允许头。
+- 对照 DSH 0.4.0-rc.1 运行中 API：`deepseekAccount.getBalance`、`getPlatformSession`、`webServer.register`、`shell.overlay` 与 `data-windows-titlebar` 标记均存在；`getBalance` 返回结构仍为 `{ status: 'ready', value, bonusWallets }`，与 `normalizeAccountBalance` 的读取方式一致。
+- 未在 0.4.0-rc.1 上重复实拍点击展开、手动刷新与浅色主题；这些交互沿用初版实现与自动测试覆盖。
+
+## 2026-12-15 初版记录（DSH Desktop 0.3.0-rc.2）
+
+### 环境
 
 - DSH Desktop `0.3.0-rc.2`
 - Windows `desktop` profile，深色主题
 - Windows 11，Electron DSH 窗口（不是另起的替代服务或模拟页面）
 - Node.js `24.14.0`（仅用于测试与打包）
 
-## 自动测试
+### 自动测试
 
 ```sh
 npm test
@@ -23,7 +49,7 @@ npm test
 
 另运行 `npm run check:release` 检查公开包元数据、导出文件、图标位图、`screenshots.json` 与许可证。
 
-## 真实运行窗口
+### 真实运行窗口
 
 - 用 `plugin_manager.install_bundle` 安装本地包，返回 `application: applied`；`plugin_manager.list_plugins` 显示对应条目的 `fiberPhase: active`。
 - `cordis_inspect` 的 `shell.overlay` occupant 列表出现 `id: deepseek-balance-titlebar, active: true`。
@@ -35,11 +61,11 @@ npm test
 
 真实运行截图（原始版仅存本机验证目录；公开仓库的 `assets/screenshot-*.png` 已对金额与用量数字做模糊脱敏）。
 
-## UI/UX 审阅
+### UI/UX 审阅
 
 独立只读审阅真实截图，结论：**整体可用，通过，无阻塞交付项**。审阅指出加载/失败/过期态应更可感知；随后补充胶囊「部分过期」琥珀徽标、过期时使用「上次成功」时间而不再显示刷新失败时刻为更新时间，并增加下拉箭头。
 
-## 未实机验证的边界
+### 未实机验证的边界
 
 - 没有人为断网或篡改凭据去在线强制触发失败态；该行为由 Host 集成测试与 Client 条件渲染路径验证。
 - 未切换系统浅色主题实拍；CSS 只使用宿主 light/dark 语义 token，并有 token 白名单测试。

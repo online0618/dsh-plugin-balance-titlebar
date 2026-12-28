@@ -1,28 +1,39 @@
 # 发布清单
 
 目标仓库：`https://github.com/online0618/dsh-plugin-balance-titlebar`。
-npm 包名：`dsh-plugin-balance-titlebar`（2026-12-15 查询 registry 为 404，尚未被占用）。
+npm 包名：`dsh-plugin-balance-titlebar`（npm 已发布 `0.1.0`；GitHub `0.2.0` 暂未同步到 npm）。
 
-> 发布前请确认 `gh auth status` 与 `npm whoami` 已登录对应账号，再执行下面步骤；操作者账号拥有发布权限。
+> 发布前确认 `git status` 干净、`npm test` 与 `npm run check:release` 通过；操作者账号需拥有仓库与 npm 包的发布权限。
 
-## A. 首次公开发布
+## A. GitHub 发布（0.2.0，2026-12-28）
 
-1. 登录 GitHub CLI：`gh auth login`（账号 `online0618`）。
-2. 确认仓库名 `online0618/dsh-plugin-balance-titlebar` 可用后创建公开仓库并推送：
+1. 更新 `package.json` 版本、`engines.dsh`、`CHANGELOG.md`、README 与验证记录。
+2. 本地复验并打 tag：
 
    ```sh
-   gh repo create online0618/dsh-plugin-balance-titlebar --public --source=. --remote=origin --push
-   git push origin v0.1.0
+   npm test
+   npm run check:release
+   git tag -a v0.2.0 -m "v0.2.0"
+   git push origin main
+   git push origin v0.2.0
    ```
 
-3. 给仓库加 topic：`gh repo edit online0618/dsh-plugin-balance-titlebar --add-topic dsh-plugin`。
-4. 登录 npm：`npm login`，确认 `npm whoami`。
-5. 再跑一遍 `npm test && npm run check:release && npm pack --dry-run`。
-6. 发布：`npm publish`。`prepublishOnly` 会自动再跑 `npm test && npm run check:release`；没有依赖、安装脚本或构建脚本。
-7. 按 [awesome 贡献指南](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md) 的提示，首次发布后检查 registry：`dist-tags.latest` 应为 `0.1.0` 且 `dist.tarball` 可下载。新包刚 publish 可能短暂不可用/出现 placeholder，稍后重查。
-8. 建 GitHub Release（tag `v0.1.0`），可用 `submission/GITHUB_RELEASE.md` 作说明。
+3. 生成发布附件（`npm pack`，另附 `SHA256SUMS.txt`）：
 
-## B. 提交社区目录（awesome-dsh-plugin / 市场）
+   ```sh
+   npm pack --pack-destination ../releases/dsh-plugin-balance-titlebar/v0.2.0
+   ```
+
+4. 在 GitHub 创建 Release `v0.2.0`，说明取自 `submission/GITHUB_RELEASE.md`，附上 `dsh-plugin-balance-titlebar-0.2.0.tgz` 与 `SHA256SUMS.txt`。
+5. 本次只发 GitHub；`0.4.x` 用户通过 GitHub Release 获取，npm 仍是 `0.1.0`。
+
+## B. npm 同步（可选，需单独确认）
+
+1. 确认 `npm whoami` 为 `online0618`。
+2. 执行 `npm publish`（`prepublishOnly` 会自动再跑 `npm test && npm run check:release`；没有依赖、安装脚本或构建脚本）。
+3. 发布成功后把 README 的 npm 说明和 `submission/PR_BODY.md` 中的版本改为 `0.2.0`，再检查 npm registry 的 `dist-tags.latest` 与 tarball 可下载。
+
+## C. 社区目录（awesome-dsh-plugin / 市场）
 
 收录流程依据：[awesome-dsh-plugin contributing.md](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md)（2026-12-15 读取）。
 
@@ -43,16 +54,16 @@ npm 包名：`dsh-plugin-balance-titlebar`（2026-12-15 查询 registry 为 404�
 
 条目中的 `icon` 指向本仓库 `main` 分支 `assets/icon-180.png`（180×180 PNG）；`screenshots.json` 指向两张脱敏实拍截图。仓库推送后这些 URL/路径才可解析。
 
-## C. 官方「发现」/ 自建索引（可选）
+## D. 官方「发现」/ 自建索引（可选）
 
-DSH 官方文档说明 [插件索引](https://deepseek-harness.github.io/deepseek-harness/guide/plugin-market.md)：DSH 不内置索引源，发布者可以把 Format 1 的 JSON 放在任意静态主机，用户到「插件 → 发现 → 添加索引源」添加。该路线需要单独托管并维护 `index.json`；本包优先走 npm + awesome-dsh-plugin。发布和索引均由所有者账号操作，并自行承担维护责任。
+DSH 官方文档说明 [插件索引](https://deepseek-harness.github.io/deepseek-harness/guide/plugin-market.md)：DSH 不内置索引源，发布者可以把 Format 1 的 JSON 放在任意静态主机，用户到「插件 → 发现 → 添加索引源」添加。该路线需要单独托管并维护 `index.json`；本包优先走 GitHub Release + npm + awesome-dsh-plugin。发布和索引均由所有者账号操作，并自行承担维护责任。
 
 ## 版本升级
 
-- 改 `package.json` 与 `CHANGELOG.md`，打对应 `vX.Y.Z` tag。
+- 改 `package.json` 的版本与 `engines.dsh`、更新 `CHANGELOG.md`，打对应 `vX.Y.Z` tag；同步更新 `scripts/check-release.mjs` 里的引擎断言。
 - 改 `lib/domain.js` 的价目表/规则时同步改测试，并核对 README 表格与验证说明。
 - 社区目录条目只在仓库 URL、分类或简介变化时更新；版本由目录爬虫/市场自动读取。
-- DSH 大版本升级后按验证记录中的步骤在真实桌面窗口复验 `shell.overlay` 的标题栏几何与 `deepseekAccount` 宿主 API。
+- DSH 大版本升级后按验证记录中的步骤在真实桌面窗口复验：引擎兼容范围、`deepseekAccount` 宿主 API、`shell.overlay` 的标题栏几何，以及插件路由鉴权。
 
 ## 发布前自检
 

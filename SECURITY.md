@@ -22,10 +22,10 @@
 - 浏览器端只请求同源的 `/dsh-plugin-balance-titlebar/state.json`，拿到清洗后的金额、token 汇总、时间戳、中文错误摘要和节假日表。
 - `state.json` 不包含凭据、账号 cookie、用户身份、原始 API key、`api_key` ID、`sensitive_id` 或平台原始响应。Host 测试对此有断言。
 - Host 不把余额/用量写入磁盘；只有短 TTL 内存缓存和失败时保留的上次成功值，插件卸载时清空。
-- 路由不添加 CORS 允许头，带 `Cache-Control: no-store`。在实测的 DSH Desktop 0.3.0-rc.2 中，不带会话直接请求该路由返回 401；插件自身不实现额外鉴权，依赖 DSH 的 Host/Web 服务边界。不要把 DSH Web 端口暴露到不可信网络。
+- 路由不添加 CORS 允许头，带 `Cache-Control: no-store`。在实测的 DSH Desktop 0.4.0-rc.1 中，不带会话直接请求该路由返回 401；插件自身不实现额外鉴权，依赖 DSH 的 Host/Web 服务边界。不要把 DSH Web 端口暴露到不可信网络。
 
 ## 上报问题
 
 发现漏洞请不要在公开 issue 里贴账号数据、API Key、token 或完整截图。请使用本仓库 GitHub 的 **Security → Report a vulnerability**（私密安全通告）提交复现步骤、影响版本和最小化证据。
 
-支持范围：`0.1.x`。
+支持范围：`0.2.x`。

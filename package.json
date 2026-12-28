@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-balance-titlebar",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "在 DSH 桌面端 Windows 标题栏显示 DeepSeek 现余额、今日消耗估算与当前峰谷期；点击查看明细。",
   "keywords": [
     "dsh-plugin",
@@ -47,7 +47,7 @@
     "prepublishOnly": "npm test && npm run check:release"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.2"
+    "dsh": "^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {

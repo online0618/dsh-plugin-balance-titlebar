@@ -13,10 +13,10 @@ Adds `dsh-plugin-balance-titlebar`: a Windows DSH Desktop title-bar capsule show
 - [x] `icon` is a GitHub-hosted raster PNG; screenshots are declared in this repository's `screenshots.json` and sensitive values are redacted.
 - [x] Published to npm as `dsh-plugin-balance-titlebar@0.1.0`: https://www.npmjs.com/package/dsh-plugin-balance-titlebar
 - [x] `repository` in `package.json` points at this repository.
-- [x] v0.1.0 is tagged and published as a GitHub Release with the prebuilt tarball and SHA-256 checksum; GitHub Actions CI is passing.
+- [x] v0.1.0 is tagged and published as a GitHub Release with the prebuilt tarball and SHA-256 checksum; latest GitHub Release v0.2.0 adds DSH Desktop 0.4.0-rc.1 compatibility (npm publication of 0.2.0 is pending); GitHub Actions CI is passing.
 
 ## Notes
 
-- Windows DSH Desktop 0.3.x only; it intentionally renders nothing on other platforms.
+- Windows DSH Desktop 0.4.x for GitHub v0.2.0 (npm 0.1.0 remains for 0.3.x); it intentionally renders nothing on other platforms.
 - Not affiliated with DeepSeek. It reads balance from the DSH account service and today's account-wide usage from the signed-in platform usage endpoint, then estimates cost from the published price table; final billing belongs to the platform.
 - No install scripts, no runtime dependencies, no telemetry. MIT licensed.

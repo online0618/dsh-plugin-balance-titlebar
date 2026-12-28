@@ -28,7 +28,7 @@ assert.equal(pkg.homepage, 'https://github.com/online0618/dsh-plugin-balance-tit
 assert.equal(pkg.bugs.url, 'https://github.com/online0618/dsh-plugin-balance-titlebar/issues')
 assert.ok(pkg.keywords.includes('dsh-plugin'))
 assert.equal(pkg.type, 'module')
-assert.equal(pkg.engines.dsh, '^0.3.0-rc.2')
+assert.equal(pkg.engines.dsh, '^0.4.0-rc.1')
 assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml')
 assert.equal(pkg.dsh.client.platform, 'web')
 assert.equal(pkg.dependencies, undefined)

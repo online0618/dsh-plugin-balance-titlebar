@@ -2,6 +2,20 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 的描述习惯，版本号使用 SemVer。
 
+## [0.2.0] - 2026-12-28
+
+### Changed
+
+- 兼容 DSH Desktop `0.4.0-rc.1`：`engines.dsh` 由 `^0.3.0-rc.2` 更新为 `^0.4.0-rc.1`，并把传给 `deepseekAccount.getBalance` 的客户端版本标识同步为 `0.4.0-rc.1`。
+- README 的安装与兼容说明切换到 DSH Desktop `0.4.x`，补充从 GitHub Release 获取 `0.2.0` 的步骤。
+- 发布前自检脚本改为校验新的 `engines.dsh`。
+
+### Verified
+
+- 离线测试 24/24 通过；`npm run check:release` 通过；`node --check` 通过。
+- 在 DSH Desktop `0.4.0-rc.1` 的 `desktop` profile 中重新启用，确认插件行 `fiberPhase: active`、`shell.overlay` 的 `deepseek-balance-titlebar` 胶囊已激活，并且实际窗口标题栏正常显示。
+- 复核 0.4.0-rc.1 中 `deepseekAccount.getBalance/getPlatformSession`、`webServer.register`、`shell.overlay` 与 `data-windows-titlebar` 标记仍可用；未带会话请求插件路由返回 401。
+
 ## [0.1.0] - 2026-12-15
 
 首个公开准备版。

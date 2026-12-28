@@ -20,21 +20,26 @@
 
 ## 安装
 
-要求 **DSH Desktop `0.3.x`（Windows）**，实测运行版本 `0.3.0-rc.2`。包在 `engines.dsh` 声明 `^0.3.0-rc.2`，更低的版本会被 DSH 拒绝加载；普通浏览器访问或 macOS 不显示该 Windows 标题栏胶囊。
+要求 **DSH Desktop `0.4.x`（Windows）**，实测运行版本 `0.4.0-rc.1`。包在 `engines.dsh` 声明 `^0.4.0-rc.1`，不匹配的版本会被 DSH 拒绝加载；普通浏览器访问或 macOS 不显示该 Windows 标题栏胶囊。
 
-### 从插件目录 / npm 安装（发布后）
+### 从 GitHub Release 安装（0.2.0）
 
-在 DSH 的插件页安装对应条目，或按 DSH 的 CLI 方式安装：
+在 [Releases](https://github.com/online0618/dsh-plugin-balance-titlebar/releases) 下载 `dsh-plugin-balance-titlebar-0.2.0.tgz` 并解包，用本地目录安装；或直接克隆本仓库：
 
 ```sh
-dsh plugin add dsh-plugin-balance-titlebar
+git clone https://github.com/online0618/dsh-plugin-balance-titlebar.git
 ```
 
-安装后插件自动出现在标题栏，无需重启 DSH Desktop。
+在 DSH agent 中使用 `plugin_manager.install_bundle`，`target` 指向解包后的目录或仓库的绝对目录；或在支持桌面 profile 的 DSH 插件页选择「本地目录」。安装后插件自动出现在标题栏，无需重启 DSH Desktop。
 
-### 本地目录安装（开发）
+### 更新与启用
 
-在 DSH agent 中使用 `plugin_manager.install_bundle`，`target` 指向本仓库的绝对目录；或在支持桌面 profile 的 DSH CLI 中把 `dsh plugin add` 的目标换成本地目录。
+- `git pull` 后若胶囊未出现或仍是旧版，在插件页把「余额与峰谷期」停用再启用，让插件重新装载；不需要手改 profile 的 `cordis.patch.yml`。
+- 首版 `0.1.0` 只兼容 DSH Desktop `0.3.x`，在 `0.4.x` 上会被引擎检查拒绝；本版本 `0.2.0` 将 `engines.dsh` 明确声明为 `^0.4.0-rc.1`。
+
+### npm
+
+npm 上目前仍是只支持 `0.3.x` 的 `0.1.0`；使用 DSH Desktop `0.4.x` 时请先安装上面的 GitHub Release 版本。
 
 ## 使用
 
@@ -122,7 +127,7 @@ dsh plugin add dsh-plugin-balance-titlebar
 - 未登录账号时没有全账号官方用量，今日消耗显示不可用；余额可从 API key 回退。
 - 今日消耗是按官方已公布价目表对 token 用量的估算，不是账单接口；汇率、价格变化、未定价模型或服务端附加费用都可能造成差异。
 - 实测只覆盖 Windows 深色主题；样式只使用宿主语义 token，浅色主题未实拍验证。
-- 只有 `0.3.x` 在 `engines.dsh` 兼容范围内；DSH 后续若变更 `deepseekAccount` 宿主 API 需要适配。
+- 只有 `0.4.x` 在 `engines.dsh` 兼容范围内（更早的 `0.3.x` 请用 `0.1.0`）；DSH 后续若变更 `deepseekAccount` 宿主 API 需要适配。
 
 ## 开发与自测
 
